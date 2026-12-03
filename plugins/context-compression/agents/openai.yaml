@@ -1,0 +1,45 @@
+name: context-compression
+display_name: 上下文压缩
+description: 长对话上下文压缩工作流，按 token 总成本（含丢信息后的重新检索成本）而非压缩率做决策。触发词：上下文压缩、compact、token 预算、长对话、摘要、丢失信息、超窗口、交接摘要。
+version: "1.0.0"
+tags:
+  - context
+  - compression
+  - token-budget
+  - agent-skills
+triggers:
+  - 上下文压缩
+  - compact
+  - token 预算
+  - 长对话
+  - 摘要
+  - 丢失信息
+  - 超窗口
+  - 交接摘要
+
+dependencies:
+  runtime:
+    - python >= 3.8
+  python_packages: []
+  external_services: []
+  optional:
+    - 宿主提供的 LLM，用于按锚定式摘要模板生成摘要；脚本本身不调用模型
+
+entry_points:
+  skill: ../SKILL.md
+  scripts:
+    - ../scripts/context_budget.py
+    - ../scripts/compress_audit.py
+
+references:
+  - ../references/compression-playbook.md
+  - ../references/prior-art.md
+
+output:
+  exit_codes:
+    0: 通过
+    2: 发现问题
+    3: 用法错误
+  flags:
+    --json: 结构化输出
+    --dry-run: 仅打印规则，不读取输入
