@@ -1,0 +1,19 @@
+name: anti-hallucination
+description: 防幻觉核验技能。核实数字、日期、人名、引文、URL 与因果断言，按来源分级和独立来源交叉验证给出裁定与置信度。触发词：核实、查证、防幻觉、来源、引用、置信度。
+version: "1.0.0"
+
+dependencies:
+  runtime:
+    - python >= 3.8
+  python_packages: []
+  external_services: []
+  optional:
+    - 宿主提供的搜索或浏览器工具，用于真实检索；不可用时按失败降级协议处理
+    - 宿主提供的 LLM judge，用于输出前 groundedness 复核；提示词模板见 references/evidence-protocol.md
+
+entry_points:
+  skill: ../SKILL.md
+  scripts:
+    - ../scripts/claim_audit.py
+    - ../scripts/source_grade.py
+    - ../scripts/verify_report.py
