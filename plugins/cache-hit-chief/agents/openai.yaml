@@ -1,0 +1,52 @@
+name: cache-hit-chief
+display_name: 缓存命中总工
+description: 跨平台显式缓存审计与调优技能。诊断 DeepSeek 及同族模型在 Responses 风格接口上的 Session/Prefix 缓存命中率，定位前缀断点、核算存储费与净收益，并交付可运行客户端与探针脚本。触发词：缓存命中率低、cached_tokens 为 0、显式缓存、previous_response_id、prefix 预热、命中率、缓存成本。
+version: "1.0.0"
+tags:
+  - cache
+  - deepseek
+  - responses-api
+  - cost
+  - agent-skills
+triggers:
+  - 缓存命中率低
+  - cached_tokens 为 0
+  - 显式缓存怎么开
+  - 多轮对话省 token
+  - previous_response_id
+  - prefix 预热
+  - 缓存成本对比
+  - 缓存审计报告
+
+dependencies:
+  runtime:
+    - python >= 3.8
+  python_packages: []
+  external_services:
+    - 可选：提供 Responses 风格显式缓存契约的服务端点；仅实测时需要，静态审计不需要
+  optional:
+    - --base-url 或环境变量 RESPONSES_BASE_URL，指向目标服务端点
+    - --api-key-env 指定的凭证环境变量（默认 RESPONSES_API_KEY）
+
+entry_points:
+  skill: ../SKILL.md
+  scripts:
+    - ../scripts/cache_doctor.py
+    - ../scripts/cache_probe.py
+    - ../scripts/cache_diff.py
+
+references:
+  - ../references/api-contract.md
+  - ../references/hit-rate-playbook.md
+  - ../references/model-matrix.md
+  - ../references/verification-cost.md
+  - ../references/prior-art.md
+
+output:
+  exit_codes:
+    0: 检查通过或未发现问题
+    2: 用法错误或环境/凭证缺失
+    3: 检查未通过（未命中、断点存在或达到 --fail-on 阈值）
+  flags:
+    --json: 结构化输出
+    --dry-run: 仅打印请求体，不联网、不产生费用
