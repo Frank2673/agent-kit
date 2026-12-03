@@ -1,0 +1,47 @@
+name: openshell-checklist
+display_name: OpenShell 九步验收
+description: 把 OpenShell 九步验收与七个默认值陷阱做成可执行检查：策略静态 lint、本机前置条件探测、带断言的清单与 Markdown/JSON 报告。触发词：OpenShell 验收、策略 lint、preflight、enforcement audit、Landlock ABI、WSL2 实验路径、一成一败探针。
+version: "1.0.0"
+tags:
+  - openshell
+  - security
+  - policy-lint
+  - preflight
+  - agent-skills
+triggers:
+  - OpenShell 验收
+  - 策略 lint
+  - preflight
+  - enforcement audit
+  - Landlock ABI
+  - 九步验收
+  - WSL2 实验路径
+  - 一成一败探针
+
+dependencies:
+  runtime:
+    - python >= 3.8
+  python_packages: []
+  external_services: []
+  optional:
+    - 本机安装的 openshell CLI，用于 --version 探测；缺失时如实标未通过
+    - Docker / WSL2，用于前置条件探测；缺失时如实标未通过或未检测
+
+entry_points:
+  skill: ../SKILL.md
+  scripts:
+    - ../scripts/openshell_check.py
+
+references:
+  - ../references/nine-steps.md
+
+output:
+  exit_codes:
+    0: 检查通过或未发现问题
+    2: 用法或输入错误
+    3: 策略问题达到 --fail-on 阈值
+  flags:
+    --json: 输出机器可读 JSON
+    --dry-run: 不执行命令，前置条件标未检测
+    --fail-on: high|medium|low|never，达到阈值时退出码 3
+    --step: checklist 单步查看（1-9）
