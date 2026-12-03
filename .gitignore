@@ -5,3 +5,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 dist/*.zip
+
+# 治理流水线运行产物：审批与审计日志含命中项原文，不应进版本库
+governance/audit/
+governance/approval.json
+governance/_payload.json
