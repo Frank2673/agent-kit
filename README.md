@@ -4,6 +4,8 @@
 
 **核心原则**：每个插件的 `SKILL.md` frontmatter 只有 `name` 和 `description`。这不是偷懒——Claude Code 的 plugin loader 对带 `license` / `compatibility` / `metadata` 的插件 skill 会降级到约 10 tokens 并排除出活跃上下文，且失败没有可见症状。版本与许可信息写在正文和仓库根目录。
 
+> **合法用途声明**：本仓库内容仅用于授权环境、自有资产、学习研究或合法授权的测试；不得用于对未授权的系统、网络、账号或数据实施扫描、访问、控制或破坏。本仓库**不含**未修复漏洞细节、在用系统漏洞细节、专用攻击工具或真实凭证。发布规则与联系方式见 [SECURITY.md](SECURITY.md)，自动分类与建仓流水线见 [PUBLISHING.md](PUBLISHING.md)。
+
 ## 四个插件
 
 | 插件 | 解决什么 | 核心脚本 |
@@ -47,6 +49,15 @@ cd agent-kit
 ## 溯源
 
 每个插件的 `references/prior-art.md` 记录：吸收了哪些开源项目的什么设计、明确不照搬什么、为什么。防幻觉插件整合了 5 类 GitHub 方案；上下文压缩插件整合了 6 类来源（含 LongLLMLingua 论文与一份 6 策略量化 benchmark）。
+
+## 治理
+
+- [SECURITY.md](SECURITY.md)：合法用途声明、安全问题报告渠道、发布边界
+- [PUBLISHING.md](PUBLISHING.md)：三级分类规则、时间规则、自动建仓上传流水线用法
+- `governance/classify.py`：发布前静态分类门禁（零依赖，支持 CI 退出码）
+- `governance/publish_pipeline.py`：自动分类 → 选择公开/私有 → 建仓上传流水线
+
+任何新增内容发布前都会经过分类门禁：`green` 可公开，`yellow` 需人工审核，`red` 禁止公开。
 
 ## 许可
 
